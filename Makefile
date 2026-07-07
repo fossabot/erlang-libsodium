@@ -6,7 +6,7 @@ include erlang.mk
 
 .PHONY: docker-build docker-load docker-setup docker-save docker-shell docker-test
 
-DOCKER_OTP_VERSION ?= 25.0.4-alpine-3.16.1
+DOCKER_OTP_VERSION ?= 27.2-alpine-3.21.2
 
 docker-build::
 	$(gen_verbose) docker build \

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+* Library Support
+  * Update the vendored libsodium from v1.0.18-stable to [v1.0.21-stable](https://github.com/jedisct1/libsodium/releases/tag/1.0.21-RELEASE).
+* Fixes
+  * Stop configuring the vendored libsodium with `--enable-opt`: it compiles for the exact build CPU (`-march=native`), making the resulting library non-portable, and it produces silently incorrect ed25519 signature verification when built under x86_64 emulation (e.g. Rosetta via Docker on Apple Silicon).
+  * Fix the dependency-tracking step of the vendored `erlang.mk` on Erlang/OTP 27+ (removed `file:pid2name/1` call).
+  * Replace `erts_fprintf` with plain `fprintf` in the port driver: Erlang/OTP 29 no longer exports the `erts_fprintf` symbol, so the driver failed to load. All uses were plain C format strings, so `fprintf` is equivalent.
+  * Fix `test/libsodium_SUITE_data/pwhash_scrypt.config` for Erlang/OTP 27+ (adjacent string literals without whitespace are no longer allowed).
+  * Update the Docker test image default to `hexpm/erlang:27.2-alpine-3.21.2` and make the `python` symlink creation idempotent.
+
 ## 2.0.0 (2022-08-31)
 
 * Fixes
