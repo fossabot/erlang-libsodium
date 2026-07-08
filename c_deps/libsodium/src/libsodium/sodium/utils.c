@@ -34,7 +34,7 @@
 # elif !defined(alloca)
 #  if defined(__clang__) || defined(__GNUC__)
 #   define alloca __builtin_alloca
-#  elif defined _AIX
+#  elif defined(_AIX)
 #   define alloca __alloca
 #  elif defined _MSC_VER
 #   include <malloc.h>
@@ -368,7 +368,6 @@ sodium_sub(unsigned char *a, const unsigned char *b, const size_t len)
 #ifdef HAVE_AMD64_ASM
     uint64_t t64_1, t64_2, t64_3, t64_4;
     uint64_t t64_5, t64_6, t64_7, t64_8;
-    uint32_t t32;
 
     if (len == 64U) {
         __asm__ __volatile__(
@@ -504,6 +503,7 @@ _mprotect_readwrite(void *ptr, size_t size)
 
 #ifdef HAVE_ALIGNED_MALLOC
 
+/* LCOV_EXCL_START */
 __attribute__((noreturn)) static void
 _out_of_bounds(void)
 {
@@ -517,7 +517,8 @@ _out_of_bounds(void)
 #  endif
 # endif
     abort(); /* not something we want any higher-level API to catch */
-} /* LCOV_EXCL_LINE */
+}
+/* LCOV_EXCL_STOP */
 
 static inline size_t
 _page_round(const size_t size)
